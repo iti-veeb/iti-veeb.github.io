@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-sw4pKCeAc+jlwsSweQ4V8s0Ac1gYaj8SHl3/LTLo9jA=' 'sha256-lMSs2vhJATRmWfNOeinwYfANtnEy1PoSlTp0mDTszVo=' 'sha256-Zi4tPRjriKF8kMIxqEZZTvieQZYLB3/LgGzf72Iv5N0=' 'sha256-b+6yINYjl6iRzg2X9hegl73t/WGQ86xdUIig+CSIwq8=' 'sha256-FTCixOkWTcIrwJEaIBoyfrqZo6IZ4V3n1vXaeXu0FiU=' 'sha256-/979cOMLw6nNX7mr9mMTcErOgw8KN/uczhFnCh8Q9Yg=' 'sha256-oAxptcJHdEr5RtUDm+WpLN50q3M3tElsaZCj5oAOH2w=' 'sha256-yZMLE1OwfqCSRuLENItlSC4m9+KCtRFcX1LCmKX4KR0=' 'sha256-DjUCTC5PL9fL5zk+BKuSvUvJ8CyaUmlx1b4eSO+g+Ng=' 'sha256-r3CfgwGtuLKERvix+Ad0qJFQ89v1M9GuoYaGzisVXrs=' 'sha256-rczmrT+Qm5skQ3QPeA6QdO1/fzItJoBYqYmiL0Jrq5M=' 'sha256-UC1Nom6HprdL5uECCPGGZ9jMD6TaosAUHz7dVu4HD9w=' 'sha256-y01GsQfLMU2ICEBJRbmFNbVDld0srAurIpW0kjPrdtM=' 'sha256-GCYxZEPSXje6y8feSxwWOXN4408Ccd0IVMXiyLAm3vw=' 'sha256-rVk3LDqJDRsvF8pMl+xj0sfwBXyxskbK5uhPHlrjNIY=' 'sha256-gly4gp5C9r63sfkjIy0m2IMfYBv+ZqBO3A5VFOz5+G8=' 'sha256-bRty+elmc6XzkHV8w0/+sQCzk2Mf1cwVA3H213dsuLA=' 'sha256-GyHiZIr8CrGCFZqRj2ZFBQGQ7MClDjcqqACtbMlngaA=' 'sha256-UIKenPm70RpTxatc7STLf1yKUv0saKnIWjQWKd3nZE8=' 'sha256-5Gp24q4d/AsC7KoY3Qi2aDTPjIns2CZloGLjStrVVBM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://graph.microsoft.com https://login.microsoftonline.com https://saaremaagymnaasium.sharepoint.com https://script.google.com/macros/s/AKfycbzhmSprhntt61Rv8SVq8hdwrt5cnopvA1ssrZAIumYp2Dqk_UEhrbsq25dlbh6MmzeI/exec https://script.googleusercontent.com https://script.google.com/macros/s/AKfycbzGRbYI6RUzEhV-omBiMaZTL1TzEQLypMWYgh7rxnevL8iHnQnmzt-hC1Tx8sCEof4V/exec; frame-src 'self' https://login.microsoftonline.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ITI · arendusversioon</title>
+<style>
+html,body{margin:0;min-height:100%}
+*{box-sizing:border-box}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:radial-gradient(1200px 600px at 20% -10%,#1b2a8a 0%,#0B1057 45%,#070a3a 100%)}
+.uks-kast{width:min(460px,100%);background:#fff;border-radius:16px;padding:32px 28px;box-shadow:0 30px 80px rgba(0,0,0,.45);color:#0B1057;font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif;text-align:left}
+.uks-mark{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.06em;color:#0B1057;font-size:22px}
+.uks-mark svg{width:26px;height:26px;color:#2765E0}
+.uks-pealkiri{font:700 20px/1.3 system-ui,Segoe UI,Roboto,sans-serif;letter-spacing:0;color:#0B1057;margin:18px 0 6px}
+.uks-kast p{margin:0 0 14px;color:#5b6478;font-size:15px;line-height:1.5}
+.uks-nupp{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:10px;padding:12px 18px;font:600 15px/1.2 system-ui,Segoe UI,Roboto,sans-serif;cursor:pointer;background:#0B1057;color:#fff}
+.uks-nupp:hover{filter:brightness(1.15)}.uks-nupp:disabled{opacity:.6;cursor:default}
+.uks-nupp svg{width:18px;height:18px}
+.uks-teade{margin-top:14px;padding:10px 12px;border-radius:8px;background:#eef1f8;color:#0B1057;font-size:14px}
+.uks-teade.viga{background:#fff3f3;color:#8a1c1c}
+.uks-kast p.uks-mono{font-family:ui-monospace,Consolas,monospace;font-size:12px;margin:22px 0 0}
+.uks-mono a{color:#2765E0}
+.uks-kast.laeb .uks-pealkiri,.uks-kast.laeb p,.uks-kast.laeb .uks-nupp{display:none}
+.uks-teade[hidden]{display:none}
+#uksLaeb{display:none;font:600 17px/1.4 system-ui,Segoe UI,Roboto,sans-serif;color:#0B1057}
+html.laeb body{background:#f4f6fa}
+html.laeb .uks-kast{display:none}
+html.laeb #uksLaeb{display:flex;flex-direction:column;align-items:center;gap:16px}
+@keyframes uks-keerle{to{transform:rotate(360deg)}}
+#uksLaeb::before,.uks-kast.laeb .uks-teade:not(.viga)::before{content:"";display:inline-block;box-sizing:border-box;border:3px solid #2765E0;border-right-color:transparent;border-radius:50%;animation:uks-keerle .7s linear infinite}
+#uksLaeb::before{width:40px;height:40px}
+.uks-kast.laeb .uks-teade:not(.viga)::before{width:1em;height:1em;border-width:2px;vertical-align:-.15em;margin-right:.55em}
+@view-transition{navigation:auto}
+</style>
+<script>try{if(sessionStorage.getItem("iti_uks_sess")||Object.keys(localStorage).some(function(k){return k.indexOf("msal.")===0&&k.indexOf("account")>0}))document.documentElement.className="laeb"}catch(e){}</script>
+</head>
+<body>
+<div class="uks-kast" id="uksKast"><div class="uks-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>ITI</div><h2 class="uks-pealkiri" id="uksPealkiri">Suunamooduli arendusversioon</h2><p>Siin on kursuselehtede tööversioon, mis ei ole veel avalik. Sisenemiseks logi sisse Saaremaa Gümnaasiumi Microsofti kontoga.</p><button class="uks-nupp" id="avaSisse" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 3h9v9H2zM13 3h9v9h-9zM2 14h9v9H2zM13 14h9v9h-9z" opacity=".9"/></svg>Logi sisse kooli kontoga</button><div class="uks-teade" id="uksTeade" role="status" hidden></div><p class="uks-mono">Avalik leht: <a href="https://saaremaa.edu.ee/iti/" target="_blank" rel="noopener noreferrer">saaremaa.edu.ee/iti</a></p></div>
+<p id="uksLaeb">Laen lehte …</p>
+<noscript><p style="color:#fff;font:15px system-ui">Sisselogimiseks peab JavaScript olema lubatud.</p></noscript>
+<script>(function () {
+  "use strict";
+  var CLIENT = "a2c49306-22a2-4de1-98a5-28815814873d", TENANT = "df3b3606-d59f-4297-88f1-f5e4bf7c1532";
+  var ALUSED = ["https://iti-veeb.github.io/"];
+  var ALUS = ALUSED.filter(function (a) { return location.href.indexOf(a) === 0; })[0] || "";
+  var AUTH = ALUS ? ALUS + "auth.html" : "";
+  var SESS = "iti_uks_sess", RAK = "rakendus";
+  var LEHT = "iti_leht:", IDX = "iti_leht_idx", MAHT = 4000000, VARSKE = 60000;
+  var VAATURI_MUSTER = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{20,}\/exec$/;
+  var SCOPES_SISSE = ["User.Read", "GroupMember.Read.All"];
+  var SCOPES = SCOPES_SISSE.concat(["User.ReadBasic.All", "Sites.Selected"]);
+  var SCOPES_VANA = SCOPES_SISSE.concat(["Sites.ReadWrite.All"]);
+  var kast = document.getElementById("uksKast"), nupp = document.getElementById("avaSisse"), teadeEl = document.getElementById("uksTeade");
+  if (!kast || !nupp || !teadeEl) return;
+  function teade(t, viga) { teadeEl.textContent = t || ""; teadeEl.hidden = !t; teadeEl.classList.toggle("viga", !!viga); }
+  function laeb(jah) { kast.classList.toggle("laeb", !!jah); nupp.disabled = !!jah; }
+  function uksEtte() { document.documentElement.classList.remove("laeb"); }
+  if (window.top !== window.self) { nupp.disabled = true; teade("Leht ei tööta teise lehe raami sees.", true); return; }
+
+  function sess() { try { var s = JSON.parse(sessionStorage.getItem(SESS) || "null"); if (s && s.s && s.exp > Date.now() + 30000) return s; } catch (e) {} return null; }
+  function unustaLehed() { try { Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf("iti_leht") === 0 || k === "iti_meel") sessionStorage.removeItem(k); }); } catch (e) {} }
+  function unusta() { try { sessionStorage.removeItem(SESS); } catch (e) {} unustaLehed(); }
+  function loend() { try { var a = JSON.parse(sessionStorage.getItem(IDX) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function meelest(p) {
+    try { var h = sessionStorage.getItem(LEHT + p), k = loend().filter(function (x) { return x.p === p; })[0]; return h && k ? { html: h, t: Number(k.t) || 0 } : null; } catch (e) { return null; }
+  }
+  function meelde(p, html) {
+    try {
+      var a = loend().filter(function (x) { return x.p !== p; }); sessionStorage.removeItem(LEHT + p);
+      var maht = function () { return a.reduce(function (n, x) { return n + (Number(x.n) || 0); }, 0); };
+      if (html.length <= MAHT / 2) {
+        while (a.length && maht() + html.length > MAHT) sessionStorage.removeItem(LEHT + a.shift().p);
+        for (;;) {
+          try { sessionStorage.setItem(LEHT + p, html); a.push({ p: p, t: Date.now(), n: html.length }); break; }
+          catch (e) { if (!a.length) break; sessionStorage.removeItem(LEHT + a.shift().p); }
+        }
+      }
+      sessionStorage.setItem(IDX, JSON.stringify(a));
+    } catch (e) {}
+  }
+  function varskendus() { try { var n = performance.getEntriesByType("navigation")[0]; return !!n && n.type === "reload"; } catch (e) { return false; } }
+  function tee() { var p = location.href.split("#")[0].split("?")[0].slice(ALUS.length); if (!p || /\/$/.test(p)) p += "index.html"; return p; }
+
+  var VAATUR = "iti_vaatur", vaatur = null;
+  try { var vm = sessionStorage.getItem(VAATUR) || ""; if (VAATURI_MUSTER.test(vm)) vaatur = vm; } catch (e) {}
+  async function vaaturiAadress() {
+    if (vaatur) return vaatur;
+    var r = await fetch(ALUS + "vaatur.json", { cache: "no-store", credentials: "omit" });
+    var j = await r.json(), u = String((j && j.vaatur) || "").trim();
+    if (!VAATURI_MUSTER.test(u)) throw new Error("Vaaturi aadress on seadistamata (fail vaatur.json).");
+    vaatur = u; try { sessionStorage.setItem(VAATUR, u); } catch (e) {}
+    return u;
+  }
+  function saada(aadress, keha) {
+    return fetch(aadress, { method: "POST", body: JSON.stringify(keha), headers: { "Content-Type": "text/plain;charset=utf-8" }, redirect: "follow", credentials: "omit", referrerPolicy: "no-referrer" })
+      .then(function (r) { return r.text(); }).then(function (t) { try { return JSON.parse(t); } catch (e) { throw new Error("Vaatur vastas ootamatult."); } });
+  }
+  async function api(keha) { return saada(await vaaturiAadress(), keha); }
+  async function kirjuta(html) {
+    if (document.readyState !== "complete") await new Promise(function (f) { window.addEventListener("load", f, { once: true }); });
+    await new Promise(function (f) { setTimeout(f, 0); });
+    document.open(); document.write(html); document.close();
+  }
+  var tootaja = null, tJrk = 0, tOotel = {};
+  function taustaSaada(keha) {
+    return new Promise(function (valmis, ei) {
+      try {
+        if (!tootaja) {
+          tootaja = new Worker(ALUS + "taust.js");
+          tootaja.onmessage = function (e) {
+            var d = e.data || {}, f = tOotel[d.i]; delete tOotel[d.i]; if (!f) return;
+            if (d.viga) f[1](new Error("taust")); else { try { f[0](JSON.parse(d.t)); } catch (x) { f[1](x); } }
+          };
+          tootaja.onerror = function () { Object.keys(tOotel).forEach(function (i) { tOotel[i][1](new Error("taust")); }); tOotel = {}; };
+        }
+        var i = ++tJrk; tOotel[i] = [valmis, ei]; tootaja.postMessage({ i: i, u: vaatur, b: JSON.stringify(keha) });
+      } catch (e) { ei(e); }
+    });
+  }
+  function taustal(s, p, kontroll) {
+    if (!vaatur || !window.Worker) return;
+    if (kontroll) taustaSaada({ a: "leht", s: s.s, p: p }).then(function (v) {
+      if (v && v.kood === 401) { unusta(); location.reload(); return; }
+      if (v && v.ok && typeof v.html === "string" && sess()) meelde(p, v.html);
+    }).catch(function () {});
+    var m = /^(?:([a-z]+)\/)?(k[1-9])\/index\.html$/.exec(p), soov = ["index.html"];
+    if (m) soov.push(m[1] ? m[2] + "/index.html" : RAK + "/" + m[2] + "/index.html");
+    if (p === "index.html") soov.push(RAK + "/index.html");
+    if (p === "index.html" || p === RAK + "/index.html") {
+      try { var vk = JSON.parse(localStorage.getItem("iti_viimane") || "{}"); Object.keys(vk || {}).slice(-2).forEach(function (r) { if (/^k[1-9]$/.test(vk[r])) soov.push(RAK + "/" + vk[r] + "/index.html"); }); } catch (e) {}
+    }
+    soov.filter(function (x, i, koik) { return x !== p && koik.indexOf(x) === i && !meelest(x); }).forEach(function (x) {
+      taustaSaada({ p: x, s: s.s, a: "leht" }).then(function (v) { if (v && v.ok && typeof v.html === "string" && sess()) meelde(x, v.html); }).catch(function () {});
+    });
+  }
+  async function ava() {
+    var s = sess(); if (!s) { unustaLehed(); return false; }
+    var p = tee(), m = varskendus() ? null : meelest(p);
+    if (m) {
+      taustal(s, p, Date.now() - m.t > VARSKE); await kirjuta(m.html); return true;
+    }
+    laeb(true); teade("Laen lehte …");
+    var v = await api({ a: "leht", s: s.s, p: p });
+    if (v && v.ok && typeof v.html === "string") { meelde(p, v.html); taustal(s, p, false); await kirjuta(v.html); return true; }
+    if (v && v.kood === 401) { unusta(); laeb(false); teade(""); return false; }
+    laeb(false); uksEtte();
+    if (v && v.kood === 404) { teade("Seda lehte ei ole. Avaleht: " + ALUS, true); return true; }
+    throw new Error((v && v.viga) || "Lehte ei saanud laadida.");
+  }
+
+  var app = null, valmis = null, konto = null, vanadOigused = false;
+  function laeTeek() {
+    if (window.msal) return Promise.resolve();
+    return new Promise(function (korras, ei) {
+      var sk = document.createElement("script"); sk.src = ALUS + "msal-browser.min.js";
+      sk.onload = function () { if (window.msal) korras(); else ei(new Error("Sisselogimise teeki ei saanud laadida.")); };
+      sk.onerror = function () { ei(new Error("Sisselogimise teeki ei saanud laadida.")); };
+      document.head.appendChild(sk);
+    });
+  }
+  function msalValmis() {
+    if (valmis) return valmis;
+    valmis = laeTeek().then(function () {
+      app = new msal.PublicClientApplication({ auth: { clientId: CLIENT, authority: "https://login.microsoftonline.com/" + TENANT, redirectUri: AUTH || ALUSED[0] + "auth.html" }, cache: { cacheLocation: "localStorage" } });
+      return app.initialize ? app.initialize() : undefined;
+    });
+    valmis.catch(function () { valmis = null; });
+    return valmis;
+  }
+  async function vaikne(scopes) { return (await app.acquireTokenSilent({ scopes: scopes, account: konto })).accessToken; }
+  async function toend() {
+    if (!vanadOigused) { try { return await vaikne(SCOPES); } catch (e) {} }
+    try { var t = await vaikne(SCOPES_VANA); vanadOigused = true; return t; } catch (e) {}
+    return await vaikne(SCOPES_SISSE);
+  }
+  async function vaaturisse() {
+    laeb(true); teade("Kontrollin ligipääsu …");
+    var v = null, idt = "";
+    try { idt = (await app.acquireTokenSilent({ scopes: SCOPES_SISSE, account: konto })).idToken || ""; } catch (e) {}
+    if (idt) {
+      v = await api({ a: "login", i: idt });
+      if (v && !v.ok && v.aegunud) { try { idt = (await app.acquireTokenSilent({ scopes: SCOPES_SISSE, account: konto, forceRefresh: true })).idToken || ""; v = await api({ a: "login", i: idt }); } catch (e) {} }
+    }
+    if (!idt || (v && !v.ok && (v.vana === true || v.viga === "Tõend puudub"))) v = await api({ a: "login", t: await toend() });
+    if (!v || !v.ok) { laeb(false); uksEtte(); teade((v && v.viga) || "Sisselogimine ebaõnnestus.", true); return; }
+    try { sessionStorage.setItem(SESS, JSON.stringify({ s: v.s, exp: v.exp, kes: v.kes || "" })); } catch (e) {}
+    if (!(await ava())) { laeb(false); uksEtte(); teade("Lehte ei saanud laadida.", true); }
+  }
+  function viga(err) {
+    laeb(false); uksEtte();
+    if (err && /user_cancelled|popup_window/i.test(err.errorCode || "")) { teade(""); return; }
+    if (/AADSTS50105/.test(String(err && (err.errorMessage || err.message)))) { teade("Sinu kontole ei ole selle rakenduse kasutamise luba antud. Õpilane lisatakse kursuse töörühma ja haldur annab loa; pöördu oma õpetaja poole.", true); return; }
+    teade("Sisselogimine ebaõnnestus: " + ((err && (err.errorMessage || err.message)) || ""), true);
+  }
+  nupp.addEventListener("click", async function () {
+    teade("");
+    try {
+      if (!ALUS) { teade("Sellelt aadressilt ei saa sisse logida. Leht asub aadressil " + ALUSED[0] + ".", true); return; }
+      await msalValmis();
+      var res = await app.loginPopup({ scopes: SCOPES_SISSE, prompt: "select_account", redirectUri: AUTH });
+      app.setActiveAccount(res.account); konto = res.account;
+      await vaaturisse();
+    } catch (err) { viga(err); }
+  });
+  (async function () {
+    if (!ALUS) { uksEtte(); return; }
+    try {
+      if (await ava()) return;
+      await msalValmis();
+      var acc = app.getAllAccounts()[0];
+      if (acc) { app.setActiveAccount(acc); konto = acc; await vaaturisse(); }
+      else {
+        uksEtte();
+        var pohjus = ""; try { pohjus = (sessionStorage.getItem("iti_teade") || "").slice(0, 300); sessionStorage.removeItem("iti_teade"); } catch (e) {}
+        if (pohjus) teade(pohjus, true);
+      }
+    } catch (err) { viga(err); }
+  })();
+})();
+</script>
+</body>
+</html>
