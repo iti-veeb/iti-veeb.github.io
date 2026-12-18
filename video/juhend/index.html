@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' ; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jalgpallidrooni lennutamise juhend – ITI</title>
+<style>
+  :root{
+    --kadakas:#0B1057; --aktsent2:#4A55C9; --logo:#2765E0; --hylgehall:#BACDDB; --taust:#FAFCFD;
+    --merekarv:#19616D; --ookuma:#F79E8B; --tint:#0B1057; --tint2:#454B7A; --vork:rgba(11,16,87,.07);
+    --pind:#FFFFFF; --joon:#BACDDB; --hele:#EEF3F8; --hele2:#E3EBF5; --oht:#A93226;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--taust);color:var(--tint);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;
+    background-image:radial-gradient(var(--vork) 1.2px,transparent 1.2px);background-size:22px 22px}
+  header{padding:12px 16px 4px;max-width:900px;margin:0 auto;position:relative}
+  header h1{margin:0;font-size:clamp(19px,3.6vw,26px);color:var(--kadakas);line-height:1.2;font-weight:650}
+  .phase{font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--tint2);margin-top:2px}
+  main{max-width:900px;margin:0 auto;padding:10px 14px 60px}
+  .card{background:var(--pind);border:1.5px solid var(--joon);border-radius:14px;padding:16px 18px;margin:0 0 14px;box-shadow:0 2px 0 var(--hylgehall)}
+  .card h2{margin:0 0 8px;font-size:19px;color:var(--kadakas);font-weight:650}
+  .card h3{margin:14px 0 6px;font-size:16px;color:var(--kadakas);font-weight:650}
+  .card p{margin:0 0 8px;font-size:15px}
+  .card ol,.card ul{margin:0 0 8px;padding-left:24px;font-size:15px}
+  .card li{margin:0 0 5px}
+  .oht{border-color:var(--oht)}
+  .oht h2{color:var(--oht)}
+  .note{color:var(--tint2);font-size:14px;border-left:3px solid var(--aktsent2);padding-left:10px;margin:8px 0 0}
+  .nr{display:inline-block;min-width:22px;height:22px;line-height:20px;text-align:center;border:1.5px solid var(--aktsent2);border-radius:50%;
+    font-size:12.5px;font-weight:650;color:var(--kadakas);background:#fff;padding:0 3px}
+  table{border-collapse:collapse;width:100%;font-size:14.5px}
+  th,td{border-bottom:1px solid var(--hele2);padding:6px 8px;text-align:left;vertical-align:top}
+  th{color:var(--tint2);font-weight:600;background:var(--hele)}
+  td.k{white-space:nowrap;width:1%}
+  .joonis{display:block;width:100%;max-width:620px;height:auto;margin:4px auto 10px}
+  .kangid{display:flex;flex-wrap:wrap;gap:14px;margin:6px 0 4px}
+  .kangid figure{margin:0;flex:1 1 240px;background:var(--hele);border-radius:10px;padding:10px 12px}
+  .kangid figcaption{font-size:14px;margin-top:4px}
+  .kangid svg{display:block;width:100%;max-width:230px;height:auto;margin:0 auto}
+  svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  @media print{html,body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <a href="../" style="position:absolute;right:16px;top:10px;font:500 13px system-ui,sans-serif;color:inherit;opacity:.75">Videoanalüüs</a>
+  <h1>Jalgpallidrooni lennutamise juhend</h1>
+  <div class="phase">Kursus 1 · 6. tund · pallikujulise kaitsepuuriga droon ja pult</div>
+</header>
+<main>
+
+<section class="card oht">
+  <h2>Ohutus</h2>
+  <ul>
+    <li>Lenda ainult õpetaja loal ja ainult siis, kui lennualas ei ole ühtegi inimest.</li>
+    <li>Ära lenda inimeste pea suunas. Pöörlevad propellerid võivad juustesse takerduda.</li>
+    <li>Ära pane sõrmi ega esemeid kaitsepuuri sisse, kui mootorid töötavad.</li>
+    <li>Enne drooni kontrollimist või parandamist võta aku lahti.</li>
+    <li><b>Hädaseiskamine:</b> nupp <span class="nr">8</span> seiskab mootorid kohe ja droon kukub alla. Vajuta seda, kui droon läheb lennualast välja või keegi astub lennualasse.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Pult</h2>
+  <svg class="joonis" viewBox="0 0 620 330" role="img" aria-label="Puldi joonis nummerdatud nuppudega">
+    <path d="M150 60 H470 Q520 60 535 110 L585 270 Q595 315 555 318 Q525 320 505 285 L470 225 H150 L115 285 Q95 320 65 318 Q25 315 35 270 L85 110 Q100 60 150 60 Z" fill="#fff" stroke="#0B1057" stroke-width="2.5"/>
+    <rect x="130" y="40" width="90" height="20" rx="8" fill="#EEF3F8" stroke="#0B1057" stroke-width="2"/>
+    <rect x="400" y="40" width="90" height="20" rx="8" fill="#EEF3F8" stroke="#0B1057" stroke-width="2"/>
+    <circle cx="175" cy="120" r="34" fill="#EEF3F8" stroke="#0B1057" stroke-width="2"/><circle cx="175" cy="120" r="20" fill="#fff" stroke="#0B1057" stroke-width="2"/>
+    <circle cx="445" cy="120" r="34" fill="#EEF3F8" stroke="#0B1057" stroke-width="2"/><circle cx="445" cy="120" r="20" fill="#fff" stroke="#0B1057" stroke-width="2"/>
+    <circle cx="310" cy="105" r="17" fill="#fff" stroke="#0B1057" stroke-width="2"/>
+    <g fill="#fff" stroke="#0B1057" stroke-width="2">
+      <rect x="245" y="140" width="30" height="30" rx="6"/><rect x="213" y="172" width="30" height="30" rx="6"/><rect x="277" y="172" width="30" height="30" rx="6"/><rect x="245" y="204" width="30" height="30" rx="6"/>
+      <rect x="345" y="140" width="30" height="30" rx="6"/><rect x="313" y="172" width="30" height="30" rx="6"/><rect x="377" y="172" width="30" height="30" rx="6"/><rect x="345" y="204" width="30" height="30" rx="6"/>
+    </g>
+    <g font-size="15" font-weight="650" fill="#0B1057" text-anchor="middle">
+      <text x="310" y="110">1</text><text x="175" y="55">2</text><text x="445" y="55">3</text>
+      <text x="175" y="125">4</text><text x="445" y="125">5</text>
+      <text x="260" y="160">6</text><text x="228" y="192">7</text><text x="260" y="224">8</text><text x="292" y="192">9</text>
+      <text x="360" y="160">10</text><text x="360" y="224">10</text><text x="392" y="192">11</text><text x="328" y="192">12</text>
+    </g>
+    <g font-size="12.5" fill="#454B7A" text-anchor="middle">
+      <text x="175" y="30">kiirus</text><text x="445" y="30">salto</text>
+      <text x="175" y="176">vasak kang</text><text x="445" y="176">parem kang</text>
+      <text x="260" y="254">vasak nupurist</text><text x="360" y="254">parem nupurist</text>
+    </g>
+  </svg>
+  <table>
+    <tr><th>Nr</th><th>Nupp või kang</th><th>Mida teeb</th></tr>
+    <tr><td class="k"><span class="nr">1</span></td><td>Toitenupp</td><td>Lülitab puldi sisse ja välja. Sisselülitamisel teeb pult kaks piiksu.</td></tr>
+    <tr><td class="k"><span class="nr">2</span></td><td>Kiirusenupp (vasak õlanupp)</td><td>Vahetab kiirust: üks piiks on aeglane, kaks piiksu keskmine, kolm piiksu kiire.</td></tr>
+    <tr><td class="k"><span class="nr">3</span></td><td>Saltonupp (parem õlanupp)</td><td>Pärast nupu vajutamist teeb droon salto selles suunas, kuhu lükkad paremat kangi.</td></tr>
+    <tr><td class="k"><span class="nr">4</span></td><td>Vasak kang</td><td>Üles ja alla: droon tõuseb ja laskub. Vasakule ja paremale: droon pöörab nina.</td></tr>
+    <tr><td class="k"><span class="nr">5</span></td><td>Parem kang</td><td>Üles ja alla: droon lendab edasi ja tagasi. Vasakule ja paremale: droon liigub külgsuunas.</td></tr>
+    <tr><td class="k"><span class="nr">6</span></td><td>Peata režiim</td><td>Lülitab peata režiimi sisse (üks piiks, ringtuli vilgub) ja välja (kaks piiksu).</td></tr>
+    <tr><td class="k"><span class="nr">7</span></td><td>Esituli</td><td>Vahetab esitule režiimi.</td></tr>
+    <tr><td class="k"><span class="nr">8</span></td><td>Lukust lahti ja hädaseiskamine</td><td>Enne lendu: vabastab mootorid lukust (üks piiks). Lennu ajal: seiskab mootorid kohe.</td></tr>
+    <tr><td class="k"><span class="nr">9</span></td><td>Ringtuli</td><td>Vahetab tule värvi; värve on kuus.</td></tr>
+    <tr><td class="k"><span class="nr">10</span></td><td>Peenhäälestus ette ja taha</td><td>Parandab triivi ette või taha.</td></tr>
+    <tr><td class="k"><span class="nr">11</span></td><td>Peenhäälestus paremale</td><td>Parandab triivi. All hoides lülitab puldi režiimi 1 (viis kiiret piiksu).</td></tr>
+    <tr><td class="k"><span class="nr">12</span></td><td>Peenhäälestus vasakule</td><td>Parandab triivi. All hoides lülitab puldi režiimi 2 (üks piiks).</td></tr>
+  </table>
+  <p class="note">Nuppe 11 ja 12 ära all hoia: puldi režiim vahetub ja kangid juhivad drooni teisiti kui selles juhendis. Kui see juhtus (kostis viis kiiret piiksu), hoia nuppu 12 all, kuni kostab üks piiks.</p>
+</section>
+
+<section class="card">
+  <h2>Ettevalmistus ja õhkutõus</h2>
+  <p>Algseis: droon ja pult on välja lülitatud, aku ei ole drooniga ühendatud ja käepärast on laetud aku.</p>
+  <ol>
+    <li>Vaata droon üle: propellerid ja kaitsepuur on terved ning midagi ei loksu.</li>
+    <li>Pane laetud aku drooni all olevasse akupessa ja ühenda see. Kui droon on sisse lülitunud, vilgub roheline tuli.</li>
+    <li>Pane droon lennualas tasasele põrandale.</li>
+    <li>Lülita pult sisse nupust <span class="nr">1</span>. Pult teeb kaks piiksu ja seob end drooniga ise; kui ühendus on olemas, jääb drooni roheline tuli põlema.</li>
+    <li>Kalibreeri droon: lükka mõlemad kangid alla sissepoole (vasak kang alla paremale, parem kang alla vasakule) ja hoia 2–3 sekundit. Drooni tuli hakkab vilkuma; kui pult piiksub ja tuli enam ei vilgu, on droon kalibreeritud. Droon peab sel ajal seisma tasasel pinnal.</li>
+    <li>Vali nupuga <span class="nr">2</span> aeglane kiirus (üks piiks).</li>
+    <li>Vajuta nuppu <span class="nr">8</span>. Üks piiks tähendab, et mootorid on lukust lahti.</li>
+    <li>Lükka vasak kang rahulikult üles: droon tõuseb õhku. Kui lased kangi keskele, hoiab droon kõrgust ise.</li>
+  </ol>
+  <div class="kangid">
+    <figure>
+      <svg viewBox="0 0 230 110" role="img" aria-label="Kalibreerimine: vasak kang alla paremale, parem kang alla vasakule">
+        <rect x="15" y="10" width="90" height="90" rx="18" fill="#fff" stroke="#0B1057" stroke-width="2"/><circle cx="82" cy="77" r="17" fill="#EEF3F8" stroke="#0B1057" stroke-width="2"/>
+        <path d="M48 43 L66 61 M66 61 l-9 -1 M66 61 l-1 -9" stroke="#A93226" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <rect x="125" y="10" width="90" height="90" rx="18" fill="#fff" stroke="#0B1057" stroke-width="2"/><circle cx="148" cy="77" r="17" fill="#EEF3F8" stroke="#0B1057" stroke-width="2"/>
+        <path d="M182 43 L164 61 M164 61 l9 -1 M164 61 l1 -9" stroke="#A93226" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+      <figcaption><b>Kalibreerimine</b> (samm 5): mõlemad kangid alla sissepoole, hoia 2–3 sekundit.</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 230 110" role="img" aria-label="Sidumine: vasak kang alla vasakule, parem kang üles paremale">
+        <rect x="15" y="10" width="90" height="90" rx="18" fill="#fff" stroke="#0B1057" stroke-width="2"/><circle cx="38" cy="77" r="17" fill="#EEF3F8" stroke="#0B1057" stroke-width="2"/>
+        <path d="M72 43 L54 61 M54 61 l9 -1 M54 61 l1 -9" stroke="#A93226" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <rect x="125" y="10" width="90" height="90" rx="18" fill="#fff" stroke="#0B1057" stroke-width="2"/><circle cx="192" cy="33" r="17" fill="#EEF3F8" stroke="#0B1057" stroke-width="2"/>
+        <path d="M158 67 L176 49 M176 49 l-9 1 M176 49 l-1 9" stroke="#A93226" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+      <figcaption><b>Uuesti sidumine</b> (ainult siis, kui droon puldile ei allu): vasak kang alla vasakule, parem kang üles paremale, hoia 2–3 sekundit.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Juhtimine õhus</h2>
+  <table>
+    <tr><th>Kang</th><th>Liigutus</th><th>Droon</th></tr>
+    <tr><td rowspan="2">Vasak <span class="nr">4</span></td><td>üles / alla</td><td>tõuseb / laskub</td></tr>
+    <tr><td>vasakule / paremale</td><td>pöörab nina vasakule / paremale</td></tr>
+    <tr><td rowspan="2">Parem <span class="nr">5</span></td><td>üles / alla</td><td>lendab edasi / tagasi</td></tr>
+    <tr><td>vasakule / paremale</td><td>liigub külgsuunas vasakule / paremale</td></tr>
+  </table>
+  <p class="note">„Edasi“ tähendab suunda, kuhu drooni nina näitab. Kui droon on ninaga sinu poole, liigub see sinu vaatest vastupidi. Harjutamist alusta nii, et drooni saba on sinu poole.</p>
+  <h3>Harjutuste järjekord</h3>
+  <ol>
+    <li>Tõuse umbes ühe meetri kõrgusele ja hoia drooni 10 sekundit ühel kohal.</li>
+    <li>Lenda parema kangiga aeglaselt edasi ja tagasi, seejärel vasakule ja paremale.</li>
+    <li>Pööra vasaku kangiga drooni nina veerand pööret ja lenda uuesti edasi.</li>
+    <li>Lenda ühe rõngani, seejärel ühest rõngast teiseni ja läbi rõnga.</li>
+  </ol>
+  <h3>Kui droon triivib</h3>
+  <p>Droon, mis hõljudes kangi puutumata ühes suunas liigub, vajab peenhäälestust: vajuta paremal nupuristil nuppu, mis näitab triivile vastupidises suunas (triiv ette – alumine nupp <span class="nr">10</span>, triiv paremale – nupp <span class="nr">12</span>). Iga vajutus annab piiksu; pikem piiks tähendab keskasendit. Kui triiv on suur, maandu ja kalibreeri droon uuesti.</p>
+  <h3>Peata režiim</h3>
+  <p>Nupp <span class="nr">6</span> lülitab sisse režiimi, kus „edasi“ ei sõltu enam sellest, kuhu drooni nina näitab: parem kang liigutab drooni alati selle suuna järgi, kuhu nina näitas kalibreerimise ajal. Teine vajutus (kaks piiksu) lülitab režiimi välja.</p>
+  <h3>Salto</h3>
+  <p>Vajuta nuppu <span class="nr">3</span> ja lükka paremat kangi suunas, kuhu droon peab salto tegema. Salto vajab ruumi ja täis akut: tühjeneva akuga ei pruugi droon pärast saltot kõrgust hoida.</p>
+</section>
+
+<section class="card">
+  <h2>Maandumine ja lõpetamine</h2>
+  <ol>
+    <li>Too droon lennuala keskele ja tõmba vasak kang rahulikult alla, kuni droon on põrandal.</li>
+    <li>Vajuta nuppu <span class="nr">8</span>: mootorid seiskuvad.</li>
+    <li>Võta aku drooni küljest lahti.</li>
+    <li>Lülita pult välja nupust <span class="nr">1</span>.</li>
+  </ol>
+</section>
+
+<section class="card">
+  <h2>Aku</h2>
+  <ul>
+    <li>Ühe akuga saab lennata umbes 6 minutit. Tühjeneva aku korral annab pult korduvat häiresignaali ja drooni tuli vilgub: maandu kohe.</li>
+    <li>Pärast kahe aku järjest tühjaks lendamist lase mootoritel kaks minutit jahtuda.</li>
+    <li>Lennult tulnud akut ei laeta kohe: see peab enne 10–15 minutit jahtuma.</li>
+    <li>Akut laetakse ainult komplekti laadijaga ja laadimise juures on alati keegi. Laadimine kestab umbes 60 minutit; kui aku on täis, kustub laadija punane tuli ja roheline jääb põlema.</li>
+    <li>Paisunud, lekkivat või kahjustatud akut ei laeta ega kasutata; anna see õpetajale.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Kui midagi ei tööta</h2>
+  <table>
+    <tr><th>Mis juhtub</th><th>Põhjus</th><th>Mida teha</th></tr>
+    <tr><td rowspan="2">Pult ei lülitu sisse</td><td>Patareid on valepidi</td><td>Pane patareid patareipesa märgistuse järgi.</td></tr>
+    <tr><td>Patareid on tühjad</td><td>Vaheta puldi patareid (neli AA-patareid).</td></tr>
+    <tr><td rowspan="4">Droon ei käivitu</td><td>Pult ei ole sisse lülitatud või aku ei ole ühendatud</td><td>Lülita pult sisse ja kontrolli aku ühendust.</td></tr>
+    <tr><td>Droon alles käivitub</td><td>Oota, kuni drooni tuli enam ei vilgu.</td></tr>
+    <tr><td>Pult ja droon ei ole seotud</td><td>Seo uuesti (vaata allpool).</td></tr>
+    <tr><td>Droon on puldist liiga kaugel</td><td>Mine droonile lähemale.</td></tr>
+    <tr><td>Tulesid saab vahetada, aga droon ei allu kangidele</td><td>Puldi režiim on vahetunud</td><td>Hoia nuppu <span class="nr">12</span> all, kuni kostab üks piiks.</td></tr>
+    <tr><td>Mootorid ei tule lukust lahti</td><td>Kang ei ole keskasendis</td><td>Lase kangid lahti ja vajuta nuppu <span class="nr">8</span> uuesti.</td></tr>
+    <tr><td>Droon ei hoia kõrgust</td><td>Droon on saanud tugeva löögi</td><td>Pane droon tasasele pinnale ja kalibreeri uuesti.</td></tr>
+    <tr><td>Droon tõuseb ise lakke</td><td>Droon vibreerib liiga palju</td><td>Kontrolli, kas propellerid ja kaitsepuur on terved ning kruvid kinni; kutsu õpetaja.</td></tr>
+  </table>
+  <h3>Puldi ja drooni uuesti sidumine</h3>
+  <p>Pult ja droon on tehases seotud ja tavaliselt ei ole sidumist vaja. Sidumise ajal peavad kõik teised läheduses olevad droonid olema välja lülitatud.</p>
+  <ol>
+    <li>Ühenda drooni aku: drooni tuled vilguvad.</li>
+    <li>Lülita pult sisse ning lükka korraga vasak kang alla vasakule ja parem kang üles paremale. Hoia 2–3 sekundit.</li>
+    <li>Pult piiksub ja drooni tuled enam ei vilgu: sidumine õnnestus.</li>
+    <li>Kontrolli nupuga <span class="nr">8</span>, kas mootorid tulevad lukust lahti.</li>
+  </ol>
+</section>
+
+</main>
+</body>
+</html>
