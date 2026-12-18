@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="et" data-seade="telefon">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-6lrXaBRMdHB7sMG78vd3oyo3TJl803w4oLx48n1IttI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Videoanalüüs: liikumine kaaderhaaval – ITI</title>
+<style>
+  :root{
+    --kadakas:#0B1057; --aktsent2:#4A55C9; --logo:#2765E0; --hylgehall:#BACDDB; --taust:#FAFCFD;
+    --merekarv:#19616D; --ookuma:#F79E8B; --tint:#0B1057; --tint2:#454B7A; --vork:rgba(11,16,87,.07);
+    --pind:#FFFFFF; --joon:#BACDDB; --hele:#EEF3F8; --hele2:#E3EBF5;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--taust);color:var(--tint);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;
+    background-image:radial-gradient(var(--vork) 1.2px,transparent 1.2px);background-size:22px 22px}
+  header{display:flex;align-items:center;gap:12px;padding:12px 16px 4px;max-width:980px;margin:0 auto;position:relative}
+  header svg.logo{width:40px;height:40px;flex:none}
+  header h1{margin:0;font-size:clamp(17px,3.6vw,24px);color:var(--kadakas);line-height:1.2;font-weight:650}
+  .phase{font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--tint2);margin-top:2px}
+  main{max-width:980px;margin:0 auto;padding:10px 14px 80px}
+  .card{background:var(--pind);border:1.5px solid var(--joon);border-radius:14px;padding:16px 18px;margin:0 0 14px;box-shadow:0 2px 0 var(--hylgehall)}
+  .card h2{margin:0 0 8px;font-size:19px;color:var(--kadakas);font-weight:650}
+  .card p{margin:0 0 8px;font-size:15px}
+  .note{color:var(--tint2);font-size:14px;border-left:3px solid var(--aktsent2);padding-left:10px;margin:6px 0 0}
+  .rida{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+  button,.nupp{font:inherit;font-size:14px;border:1.5px solid var(--aktsent2);background:#fff;color:var(--kadakas);border-radius:9px;padding:6px 12px;cursor:pointer}
+  button.on{background:var(--aktsent2);color:#fff}
+  button:disabled{opacity:.45;cursor:default}
+  input[type=number]{font:inherit;font-size:14px;width:84px;padding:5px 8px;border:1.5px solid var(--joon);border-radius:8px}
+  input[type=range]{flex:1;min-width:160px}
+  label{font-size:14px;color:var(--tint2)}
+  [data-seade=telefon] .arv,[data-seade=arvuti] .tel{display:none}
+  .lava{position:relative;margin:0 auto;background:#000;border-radius:12px;overflow:hidden;line-height:0;touch-action:manipulation}
+  .lava video{width:100%;height:auto;display:block}
+  .lava canvas#kiht{position:absolute;left:0;top:0;width:100%;height:100%;cursor:crosshair}
+  .lava canvas#pilt{width:100%;height:auto;display:none}
+  .salv{color:#a93226;font-weight:600}
+  .tyhi{padding:40px 16px;text-align:center;color:#cfd6e4;line-height:1.5}
+  .olek{font-size:14px;color:var(--tint2);font-variant-numeric:tabular-nums}
+  .juhis{background:var(--hele);border-radius:10px;padding:8px 12px;font-size:14px;margin:8px 0 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+  th,td{border-bottom:1px solid var(--hele2);padding:4px 8px;text-align:right}
+  th{color:var(--tint2);font-weight:600}
+  th:first-child,td:first-child{text-align:left}
+  .tabel{max-height:300px;overflow:auto;border:1px solid var(--hele2);border-radius:10px}
+  .graafikud{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:760px){.graafikud{grid-template-columns:1fr 1fr 1fr}}
+  .graafikud canvas{width:100%;height:auto;background:#fff;border:1px solid var(--hele2);border-radius:10px}
+  .kokku{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+  .kokku div{background:var(--hele);border-radius:10px;padding:6px 12px;font-size:14px}
+  .kokku b{color:var(--kadakas)}
+  .an td:last-child{width:42%}
+  .an input{font:inherit;font-size:14px;width:100%;max-width:120px;padding:5px 8px;border:1.5px solid var(--joon);border-radius:8px;text-align:right}
+  .card h3{margin:14px 0 6px;font-size:16px;color:var(--kadakas);font-weight:650}
+  #anVordlus{margin:0;padding-left:20px;font-size:15px}
+  #anVordlus li{margin:3px 0}
+  .kys{display:block;margin:10px 0 4px;font-size:15px;color:var(--tint)}
+  textarea.vastus{height:76px;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+  textarea{width:100%;height:110px;font:13px/1.4 ui-monospace,Consolas,monospace;border:1.5px solid var(--joon);border-radius:8px;padding:6px}
+  ol{margin:4px 0 0 0;padding-left:20px;font-size:15px}
+  ol li{margin:2px 0}
+</style>
+</head>
+<body>
+<header>
+  <svg class="logo" viewBox="0 0 64 64" fill="none" aria-label="ITI"><g transform="translate(32 32)"><rect x="-5.58" y="-26.66" width="11.16" height="12.09" rx="3.72" transform="rotate(30)" fill="#2765E0"/><rect x="-5.58" y="-26.66" width="11.16" height="12.09" rx="3.72" transform="rotate(90)" fill="#2765E0"/><rect x="-5.58" y="-26.66" width="11.16" height="12.09" rx="3.72" transform="rotate(150)" fill="#2765E0"/><rect x="-5.58" y="-26.66" width="11.16" height="12.09" rx="3.72" transform="rotate(210)" fill="#2765E0"/><rect x="-5.58" y="-26.66" width="11.16" height="12.09" rx="3.72" transform="rotate(270)" fill="#2765E0"/><rect x="-5.58" y="-26.66" width="11.16" height="12.09" rx="3.72" transform="rotate(330)" fill="#2765E0"/><circle r="16.12" stroke="#2765E0" stroke-width="8.68"/></g></svg>
+  <div><h1>Videoanalüüs: liikumine kaaderhaaval</h1><div class="phase">Asukoht, teepikkus ja kiirus videost</div></div>
+</header>
+<main>
+
+<section class="card">
+  <h2>Kuidas see töötab</h2>
+  <ol>
+    <li class="arv">Pane arvuti paigale nii, et kaamera näeb liikumist küljelt ja kaadris on teadaoleva pikkusega ese (näiteks mõõdulint või kahe rõnga vahekaugus).</li>
+    <li class="tel">Toeta telefon paigale (näiteks vastu raamatuvirna või statiivile) nii, et tagakaamera näeb liikumist küljelt ja kaadris on teadaoleva pikkusega ese (näiteks mõõdulint või kahe rõnga vahekaugus). Käes hoitud telefon liigub ja tulemus läheb valeks.</li>
+    <li class="arv">Vajuta „Filmi arvuti kaameraga“, luba kaamera kasutamine, vajuta „Alusta salvestamist“ ja pärast liikumist „Lõpeta“. Leht jätab iga kaadri koos selle ajaga meelde, kaadrisagedust ei ole vaja teada.</li>
+    <li class="tel">Vajuta „Filmi telefoni kaameraga“, luba kaamera kasutamine, vajuta „Alusta salvestamist“ ja pärast liikumist „Lõpeta“. Leht jätab iga kaadri koos selle ajaga meelde, kaadrisagedust ei ole vaja teada. Nupp „Vaheta kaamerat“ vahetab taga- ja esikaamerat.</li>
+    <li class="arv">Telefoniga filmitud video korral vajuta „Vali video“ ja kirjuta kaadrisagedus (kaadrit sekundis, telefoni kaamera seadetes; tavaliselt 30).</li>
+    <li class="tel">Varem filmitud video korral vajuta „Vali video“ ja kirjuta kaadrisagedus (kaadrit sekundis, telefoni kaamera seadetes; tavaliselt 30).</li>
+    <li><b>Mõõtkava:</b> klõpsa teadaoleva pikkuse kahte otsa ja kirjuta pikkus meetrites.</li>
+    <li><b>Alguspunkt:</b> klõpsa kohta, kust asukohta mõõdetakse.</li>
+    <li><b>Märgi asukoht:</b> klõpsa iga kord liikuva keha keskele; leht liigub ise sammu võrra edasi.</li>
+    <li class="tel">Täpsemaks märkimiseks suurenda pilti kahe sõrmega. Lehe lõpus on lennu analüüs: stopperi ajad, võrdlus videoga ja järeldused. Kokkuvõtte saad kopeerida või jagada.</li>
+  </ol>
+  <p class="note">Video ja kaamerapilt jäävad sinu seadmesse: leht ei saada videot ega tulemusi kuhugi ja lehe sulgemisel salvestus kaob. <span class="arv">Tabeli kopeerid ise rakenduse vastusesse.</span><span class="tel">Leht ei küsi sisselogimist ega nime.</span></p>
+</section>
+
+<section class="card">
+  <h2>Video</h2>
+  <div class="rida">
+    <button id="kaamera">Filmi arvuti kaameraga</button>
+    <button id="salvesta" style="display:none">Alusta salvestamist</button>
+    <button id="vaheta" style="display:none">Vaheta kaamerat</button>
+    <span class="olek" id="kaameraOlek"></span>
+  </div>
+  <div class="rida">
+    <label class="nupp" for="fail">Vali video</label>
+    <input type="file" id="fail" accept="video/*" style="display:none">
+    <label for="fps">Kaadrisagedus</label><input type="number" id="fps" value="30" min="1" max="960" step="1">
+    <label for="samm">Samm (kaadrit)</label><input type="number" id="samm" value="3" min="1" max="120" step="1">
+  </div>
+  <div class="lava" id="lava">
+    <video id="vid" playsinline muted preload="auto"></video>
+    <canvas id="pilt"></canvas>
+    <canvas id="kiht"></canvas>
+    <div class="tyhi" id="tyhi"><span class="arv">Filmi arvuti kaameraga või vali varem filmitud video.</span><span class="tel">Filmi telefoni kaameraga või vali varem filmitud video.</span></div>
+  </div>
+  <div class="rida">
+    <button id="tagasiSamm" disabled>« samm</button>
+    <button id="tagasi1" disabled>‹ kaader</button>
+    <button id="mangi" disabled>Mängi</button>
+    <button id="edasi1" disabled>kaader ›</button>
+    <button id="edasiSamm" disabled>samm »</button>
+    <input type="range" id="liugur" min="0" max="0" value="0" step="1" disabled aria-label="Kaader">
+  </div>
+  <div class="olek" id="olek">Kaader – · aeg – s</div>
+  <div class="rida">
+    <button id="reziimSkaala" disabled>1. Mõõtkava</button>
+    <button id="reziimAlgus" disabled>2. Alguspunkt</button>
+    <button id="reziimMargi" disabled>3. Märgi asukoht</button>
+    <label for="pikkus">Mõõtkava pikkus (m)</label><input type="number" id="pikkus" value="1" min="0.01" step="0.01">
+  </div>
+  <div class="juhis" id="juhis">Vali kõigepealt video.</div>
+</section>
+
+<section class="card">
+  <h2>Tabel</h2>
+  <div class="tabel"><table id="tabel"><thead><tr><th>Nr</th><th>Kaader</th><th>Aeg t (s)</th><th>x (m)</th><th>y (m)</th><th>Kiirus v (m/s)</th></tr></thead><tbody></tbody></table></div>
+  <div class="rida">
+    <button id="eemaldaViimane" disabled>Eemalda viimane punkt</button>
+    <button id="tyhjenda" disabled>Alusta uuesti</button>
+    <button id="kopeeri" disabled>Kopeeri tabel</button>
+    <button id="jaga" style="display:none">Jaga tabel</button>
+  </div>
+  <textarea id="tekst" readonly aria-label="Tabel tekstina"></textarea>
+  <p class="note">Kiirus on arvutatud eelmise punktiga võrreldes: läbitud lõigu pikkus jagatud ajavahemikuga. x kasvab paremale ja y üles.</p>
+</section>
+
+<section class="card">
+  <h2>Graafikud ja kokkuvõte</h2>
+  <div class="kokku" id="kokku"></div>
+  <div class="graafikud">
+    <canvas id="gx" width="600" height="440" aria-label="x ajast"></canvas>
+    <canvas id="gy" width="600" height="440" aria-label="y ajast"></canvas>
+    <canvas id="gv" width="600" height="440" aria-label="kiirus ajast"></canvas>
+  </div>
+</section>
+
+<section class="card tel">
+  <h2>Lennu analüüs</h2>
+  <p>Videost saadud read täidab leht ise. Kirjuta juurde stopperiga mõõdetud ajad ja vasta kolmele küsimusele.</p>
+  <table class="an">
+    <tbody>
+      <tr><td>Mõõtkava pikkus ehk rõngaste vahekaugus (m)</td><td id="anPikkus">–</td></tr>
+      <tr><td>Salvestatud kaadreid sekundis</td><td id="anFps">–</td></tr>
+      <tr><td>Aeg videost, esimesest märgitud punktist viimaseni (s)</td><td id="anAeg">–</td></tr>
+      <tr><td><label for="anS1">Aeg stopperiga, ajamõõtja 1 (s)</label></td><td><input type="text" inputmode="decimal" id="anS1" autocomplete="off"></td></tr>
+      <tr><td><label for="anS2">Aeg stopperiga, ajamõõtja 2 (s)</label></td><td><input type="text" inputmode="decimal" id="anS2" autocomplete="off"></td></tr>
+      <tr><td>Keskmine kiirus videost (m/s)</td><td id="anKesk">–</td></tr>
+      <tr><td>Suurim kiirus videost (m/s)</td><td id="anMax">–</td></tr>
+    </tbody>
+  </table>
+  <h3>Võrdlus</h3>
+  <ul id="anVordlus"><li>Võrdlus ilmub siia, kui videos on märgitud vähemalt kolm asukohta.</li></ul>
+  <h3>Järeldused</h3>
+  <label class="kys" for="anJ1">1. Kumb ajamõõtmine – stopper või video – on täpsem ja miks?</label>
+  <textarea class="vastus" id="anJ1"></textarea>
+  <label class="kys" for="anJ2">2. Kui palju erinesid kahe ajamõõtja tulemused ja mis seda põhjustas?</label>
+  <textarea class="vastus" id="anJ2"></textarea>
+  <label class="kys" for="anJ3">3. Mida näitab kiiruse graafik lennu kohta: kus droon kiirendas, kus lendas ühtlasemalt ja kus aeglustas?</label>
+  <textarea class="vastus" id="anJ3"></textarea>
+  <div class="rida">
+    <button id="anKopeeri">Kopeeri kokkuvõte</button>
+    <button id="anJaga" style="display:none">Jaga kokkuvõte</button>
+  </div>
+  <p class="note">Kokkuvõttes on see tabel, võrdlus, sinu vastused ja mõõtmiste tabel. Leht seda kuhugi ei saada: kopeeri või jaga see ise.</p>
+</section>
+
+</main>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var vid = $("vid"), kiht = $("kiht"), ktx = kiht.getContext("2d");
+  var pilt = $("pilt"), ptx = pilt.getContext("2d");
+  var S = { kaadreid: 0, kaader: 0, reziim: "", skaala: [], mPx: 0, algus: null, punktid: [], url: "", kaadrid: null };
+  var K = { voog: null, salvestab: false, kaadrid: [], ootel: 0, vahe: null, algus: 0, taimer: 0, maxSek: 20 };
+  var TEL = document.documentElement.getAttribute("data-seade") === "telefon";
+  var KNUPP = TEL ? "Filmi telefoni kaameraga" : "Filmi arvuti kaameraga", SEADE = TEL ? "telefon" : "arvuti", SEADET = TEL ? "telefoni" : "arvutit";
+  K.suund = "environment";
+  var nupud = ["tagasiSamm", "tagasi1", "mangi", "edasi1", "edasiSamm", "liugur", "reziimSkaala", "reziimAlgus", "reziimMargi"];
+
+  function fps() { var f = parseFloat($("fps").value); return f > 0 ? f : 30; }
+  function samm() { var s = parseInt($("samm").value, 10); return s > 0 ? s : 1; }
+  function arv(x, k) { return (Math.round(x * Math.pow(10, k)) / Math.pow(10, k)).toFixed(k).replace(".", ","); }
+  function juhis(t) { $("juhis").textContent = t; }
+  function aegK(k) { return S.kaadrid ? S.kaadrid[Math.max(0, Math.min(S.kaadrid.length - 1, k))].t : k / fps(); }
+  function laius() { return S.kaadrid ? pilt.width : vid.videoWidth; }
+  function lahtesta() { S.skaala = []; S.mPx = 0; S.algus = null; S.punktid = []; }
+  function naitaVideot(jah) { vid.style.display = jah ? "block" : "none"; pilt.style.display = jah ? "none" : "block"; }
+
+  function sobita() {
+    var w = laius(), h = S.kaadrid ? pilt.height : vid.videoHeight;
+    $("lava").style.maxWidth = w && h ? Math.round(window.innerHeight * 0.8 * w / h) + "px" : "";
+  }
+  vid.addEventListener("loadedmetadata", sobita);
+  vid.addEventListener("resize", sobita);
+
+  function kaameraKinni() {
+    if (K.voog) K.voog.getTracks().forEach(function (r) { r.stop(); });
+    K.voog = null; vid.srcObject = null;
+    $("salvesta").style.display = "none"; $("vaheta").style.display = "none"; $("kaamera").textContent = KNUPP;
+  }
+  $("kaamera").textContent = KNUPP;
+  $("kaamera").addEventListener("click", function () {
+    if (K.voog) { if (!K.salvestab) { kaameraKinni(); $("kaameraOlek").textContent = ""; } return; }
+    avaKaamera();
+  });
+  $("vaheta").addEventListener("click", function () {
+    if (!K.voog || K.salvestab) return;
+    K.suund = K.suund === "environment" ? "user" : "environment";
+    kaameraKinni(); avaKaamera();
+  });
+  function avaKaamera() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $("kaameraOlek").textContent = "See brauser ei luba lehel kaamerat kasutada. Vali varem filmitud video."; return; }
+    var soov = { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } };
+    if (TEL) soov.facingMode = { ideal: K.suund };
+    navigator.mediaDevices.getUserMedia({ video: soov, audio: false }).then(function (voog) {
+      if (TEL) $("vaheta").style.display = "";
+      K.voog = voog;
+      if (S.url) { URL.revokeObjectURL(S.url); S.url = ""; }
+      S.kaadrid = null; lahtesta(); arvuta();
+      nupud.forEach(function (n) { $(n).disabled = true; });
+      vid.removeAttribute("src"); vid.srcObject = voog; naitaVideot(true); vid.play();
+      $("tyhi").style.display = "none";
+      $("salvesta").style.display = ""; $("salvesta").textContent = "Alusta salvestamist";
+      $("kaamera").textContent = "Sulge kaamera";
+      $("kaameraOlek").textContent = "Kaamera töötab. Sea " + SEADE + " paika ja alusta salvestamist.";
+      juhis("Sea " + SEADE + " nii, et kogu liikumine ja teadaolev pikkus on pildil, ning ära " + SEADET + " salvestamise ajal liiguta.");
+    }, function () {
+      $("kaameraOlek").textContent = "Kaamerat ei saanud avada: luba brauseris kaamera kasutamine või vali varem filmitud video.";
+    });
+  }
+  function votaKaader(aeg) {
+    if (!K.salvestab || !vid.videoWidth) return;
+    var m = Math.min(1, 1280 / vid.videoWidth), w = Math.round(vid.videoWidth * m), h = Math.round(vid.videoHeight * m);
+    if (!K.vahe) { K.vahe = document.createElement("canvas"); }
+    if (K.vahe.width !== w) { K.vahe.width = w; K.vahe.height = h; }
+    K.vahe.getContext("2d").drawImage(vid, 0, 0, w, h);
+    if (!K.kaadrid.length) K.algus = aeg;
+    var kirje = { t: aeg - K.algus, pilt: null };
+    if (K.kaadrid.length && kirje.t <= K.kaadrid[K.kaadrid.length - 1].t) return;
+    K.kaadrid.push(kirje); K.ootel++;
+    K.vahe.toBlob(function (b) { kirje.pilt = b; K.ootel--; if (!K.salvestab && !K.ootel) salvestusValmis(); }, "image/jpeg", 0.85);
+    $("kaameraOlek").textContent = "Salvestab: " + arv(kirje.t, 1) + " s, " + K.kaadrid.length + " kaadrit";
+    if (kirje.t >= K.maxSek) lopeta();
+  }
+  function jalgi() {
+    if (!K.salvestab) return;
+    if (vid.requestVideoFrameCallback) vid.requestVideoFrameCallback(function (naud, meta) { votaKaader(meta && meta.mediaTime > 0 ? meta.mediaTime : naud / 1000); jalgi(); });
+    else K.taimer = setTimeout(function () { votaKaader(performance.now() / 1000); jalgi(); }, 33);
+  }
+  function lopeta() {
+    if (!K.salvestab) return;
+    K.salvestab = false; clearTimeout(K.taimer);
+    $("salvesta").classList.remove("on"); $("kaameraOlek").classList.remove("salv");
+    if (!K.ootel) salvestusValmis();
+  }
+  function salvestusValmis() {
+    var kaadrid = K.kaadrid.filter(function (k) { return k.pilt; });
+    K.kaadrid = [];
+    kaameraKinni();
+    if (kaadrid.length < 2) { $("kaameraOlek").textContent = "Salvestus jäi liiga lühikeseks. Proovi uuesti."; return; }
+    S.kaadrid = kaadrid; S.kaadreid = kaadrid.length; lahtesta();
+    var kestus = kaadrid[kaadrid.length - 1].t;
+    S.salvFps = (kaadrid.length - 1) / kestus;
+    $("kaameraOlek").textContent = "Salvestatud " + kaadrid.length + " kaadrit, " + arv(kestus, 2) + " s (keskmiselt " + arv((kaadrid.length - 1) / kestus, 1) + " kaadrit sekundis).";
+    $("liugur").max = S.kaadreid - 1;
+    nupud.forEach(function (n) { $(n).disabled = n === "mangi"; });
+    $("fps").disabled = true;
+    naitaVideot(false);
+    mine(0); arvuta(); seaReziim("skaala");
+  }
+  $("salvesta").addEventListener("click", function () {
+    if (K.salvestab) { lopeta(); return; }
+    if (!K.voog) return;
+    K.kaadrid = []; K.ootel = 0; K.salvestab = true;
+    this.textContent = "Lõpeta"; this.classList.add("on"); $("kaameraOlek").classList.add("salv"); $("vaheta").style.display = "none";
+    jalgi();
+  });
+  function naitaKaader(n) {
+    var k = S.kaadrid && S.kaadrid[n]; if (!k) return;
+    createImageBitmap(k.pilt).then(function (bm) {
+      if (S.kaader !== n || !S.kaadrid) { if (bm.close) bm.close(); return; }
+      if (pilt.width !== bm.width || pilt.height !== bm.height) { pilt.width = bm.width; pilt.height = bm.height; kiht.width = bm.width; kiht.height = bm.height; }
+      ptx.drawImage(bm, 0, 0); if (bm.close) bm.close();
+      joonista();
+    });
+  }
+
+  $("fail").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    if (K.salvestab) return;
+    kaameraKinni(); $("kaameraOlek").textContent = "";
+    if (S.url) URL.revokeObjectURL(S.url);
+    S.kaadrid = null; $("fps").disabled = false; naitaVideot(true);
+    S.url = URL.createObjectURL(f);
+    vid.src = S.url;
+    lahtesta();
+    $("tyhi").style.display = "none";
+  });
+
+  vid.addEventListener("loadedmetadata", function () {
+    if (vid.srcObject || S.kaadrid) return;
+    S.kaadreid = Math.max(1, Math.floor(vid.duration * fps()));
+    $("liugur").max = S.kaadreid - 1;
+    nupud.forEach(function (n) { $(n).disabled = false; });
+    suurus(); mine(0);
+    seaReziim("skaala");
+  });
+  $("fps").addEventListener("change", function () {
+    if (!vid.duration || S.kaadrid || vid.srcObject) return;
+    S.kaadreid = Math.max(1, Math.floor(vid.duration * fps()));
+    $("liugur").max = S.kaadreid - 1;
+    mine(Math.min(S.kaader, S.kaadreid - 1)); arvuta();
+  });
+
+  function suurus() {
+    if (!vid.videoWidth || S.kaadrid) return;
+    kiht.width = vid.videoWidth; kiht.height = vid.videoHeight; joonista();
+  }
+  window.addEventListener("resize", joonista);
+
+  function mine(n) {
+    n = Math.max(0, Math.min(S.kaadreid - 1, n));
+    S.kaader = n;
+    if (S.kaadrid) naitaKaader(n); else vid.currentTime = (n + 0.5) / fps();
+    $("liugur").value = n;
+    olek();
+  }
+  function olek() { $("olek").textContent = "Kaader " + S.kaader + " · aeg " + arv(aegK(S.kaader), 3) + " s"; }
+  vid.addEventListener("seeked", joonista);
+  vid.addEventListener("timeupdate", function () {
+    if (!vid.paused && !vid.srcObject && !S.kaadrid) { S.kaader = Math.floor(vid.currentTime * fps()); $("liugur").value = S.kaader; olek(); }
+  });
+
+  $("tagasi1").addEventListener("click", function () { mine(S.kaader - 1); });
+  $("edasi1").addEventListener("click", function () { mine(S.kaader + 1); });
+  $("tagasiSamm").addEventListener("click", function () { mine(S.kaader - samm()); });
+  $("edasiSamm").addEventListener("click", function () { mine(S.kaader + samm()); });
+  $("liugur").addEventListener("input", function () { mine(parseInt(this.value, 10)); });
+  $("mangi").addEventListener("click", function () {
+    if (vid.paused) { vid.play(); this.textContent = "Peata"; }
+    else { vid.pause(); this.textContent = "Mängi"; mine(Math.floor(vid.currentTime * fps())); }
+  });
+  vid.addEventListener("ended", function () { $("mangi").textContent = "Mängi"; });
+
+  function seaReziim(r) {
+    S.reziim = r;
+    $("reziimSkaala").classList.toggle("on", r === "skaala");
+    $("reziimAlgus").classList.toggle("on", r === "algus");
+    $("reziimMargi").classList.toggle("on", r === "margi");
+    if (r === "skaala") juhis("Mõõtkava: klõpsa teadaoleva pikkuse ühte ja teist otsa. Pikkus meetrites on lahtris „Mõõtkava pikkus“.");
+    if (r === "algus") juhis("Alguspunkt: klõpsa kohta, kust asukohta mõõdetakse (x = 0, y = 0).");
+    if (r === "margi") juhis(S.mPx ? "Märgi asukoht: klõpsa liikuva keha keskele. Leht liigub iga klõpsu järel " + samm() + " kaadrit edasi." : "Pane enne mõõtkava paika (nupp 1).");
+  }
+  $("reziimSkaala").addEventListener("click", function () { S.skaala = []; S.mPx = 0; seaReziim("skaala"); joonista(); arvuta(); });
+  $("reziimAlgus").addEventListener("click", function () { seaReziim("algus"); });
+  $("reziimMargi").addEventListener("click", function () { seaReziim("margi"); });
+  $("pikkus").addEventListener("change", function () { arvutaSkaala(); arvuta(); });
+
+  function arvutaSkaala() {
+    if (S.skaala.length < 2) { S.mPx = 0; return; }
+    var a = S.skaala[0], b = S.skaala[1], px = Math.hypot(b.x - a.x, b.y - a.y), m = parseFloat(String($("pikkus").value).replace(",", "."));
+    S.mPx = px > 0 && m > 0 ? m / px : 0;
+  }
+
+  kiht.addEventListener("click", function (e) {
+    if (!laius() || vid.srcObject) return;
+    var r = kiht.getBoundingClientRect();
+    var p = { x: (e.clientX - r.left) * kiht.width / r.width, y: (e.clientY - r.top) * kiht.height / r.height };
+    if (S.reziim === "skaala") {
+      if (S.skaala.length >= 2) S.skaala = [];
+      S.skaala.push(p);
+      if (S.skaala.length === 2) {
+        arvutaSkaala();
+        juhis("Mõõtkava on paigas: 1 m = " + arv(1 / S.mPx, 0) + " pikslit. Järgmiseks klõpsa nuppu „2. Alguspunkt“.");
+        if (!S.algus) seaReziim("algus");
+      }
+    } else if (S.reziim === "algus") {
+      S.algus = p;
+      seaReziim("margi");
+    } else if (S.reziim === "margi") {
+      if (!S.mPx) { juhis("Pane enne mõõtkava paika (nupp 1)."); return; }
+      if (!S.algus) S.algus = p;
+      S.punktid = S.punktid.filter(function (q) { return q.k !== S.kaader; });
+      S.punktid.push({ k: S.kaader, x: p.x, y: p.y });
+      S.punktid.sort(function (a, b) { return a.k - b.k; });
+      arvuta();
+      mine(S.kaader + samm());
+      return;
+    }
+    joonista(); arvuta();
+  });
+
+  function joonista() {
+    sobita();
+    ktx.clearRect(0, 0, kiht.width, kiht.height);
+    var l = Math.max(2, kiht.width / 400);
+    if (S.skaala.length) {
+      ktx.strokeStyle = "#F79E8B"; ktx.fillStyle = "#F79E8B"; ktx.lineWidth = l * 1.5;
+      ktx.beginPath(); ktx.moveTo(S.skaala[0].x, S.skaala[0].y);
+      if (S.skaala[1]) ktx.lineTo(S.skaala[1].x, S.skaala[1].y);
+      ktx.stroke();
+      S.skaala.forEach(function (p) { ktx.beginPath(); ktx.arc(p.x, p.y, l * 3, 0, 7); ktx.fill(); });
+    }
+    if (S.algus) {
+      ktx.strokeStyle = "#19616D"; ktx.lineWidth = l;
+      ktx.beginPath(); ktx.moveTo(S.algus.x - l * 10, S.algus.y); ktx.lineTo(S.algus.x + l * 10, S.algus.y);
+      ktx.moveTo(S.algus.x, S.algus.y - l * 10); ktx.lineTo(S.algus.x, S.algus.y + l * 10); ktx.stroke();
+    }
+    ktx.strokeStyle = "rgba(74,85,201,.7)"; ktx.lineWidth = l;
+    ktx.beginPath();
+    S.punktid.forEach(function (p, i) { if (i) ktx.lineTo(p.x, p.y); else ktx.moveTo(p.x, p.y); });
+    ktx.stroke();
+    S.punktid.forEach(function (p) {
+      ktx.fillStyle = p.k === S.kaader ? "#F79E8B" : "#2765E0";
+      ktx.beginPath(); ktx.arc(p.x, p.y, l * 2.6, 0, 7); ktx.fill();
+    });
+  }
+
+  function andmed() {
+    if (!S.mPx || !S.algus) return [];
+    var out = [];
+    S.punktid.forEach(function (p, i) {
+      var r = { nr: i + 1, k: p.k, t: aegK(p.k), x: (p.x - S.algus.x) * S.mPx, y: (S.algus.y - p.y) * S.mPx, v: null };
+      if (i) {
+        var e = out[i - 1], dt = r.t - e.t;
+        if (dt > 0) r.v = Math.hypot(r.x - e.x, r.y - e.y) / dt;
+      }
+      out.push(r);
+    });
+    return out;
+  }
+
+  function arvuta() {
+    var d = andmed(), tb = $("tabel").tBodies[0];
+    tb.innerHTML = "";
+    var read = ["Nr\tKaader\tAeg t (s)\tx (m)\ty (m)\tKiirus v (m/s)"];
+    d.forEach(function (r) {
+      var tr = document.createElement("tr");
+      [String(r.nr), String(r.k), arv(r.t, 3), arv(r.x, 3), arv(r.y, 3), r.v === null ? "–" : arv(r.v, 2)].forEach(function (c) {
+        var td = document.createElement("td"); td.textContent = c; tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+      read.push([r.nr, r.k, arv(r.t, 3), arv(r.x, 3), arv(r.y, 3), r.v === null ? "" : arv(r.v, 2)].join("\t"));
+    });
+    $("tekst").value = d.length ? read.join("\n") : "";
+    var olemas = S.punktid.length > 0;
+    $("eemaldaViimane").disabled = !olemas; $("tyhjenda").disabled = !olemas; $("kopeeri").disabled = !d.length;
+    var k = $("kokku"); k.innerHTML = "";
+    if (d.length > 1) {
+      var tee = 0, vmax = 0;
+      for (var i = 1; i < d.length; i++) { tee += Math.hypot(d[i].x - d[i - 1].x, d[i].y - d[i - 1].y); if (d[i].v > vmax) vmax = d[i].v; }
+      var aeg = d[d.length - 1].t - d[0].t;
+      [["Punkte", String(d.length)], ["Aeg", arv(aeg, 2) + " s"], ["Läbitud teepikkus", arv(tee, 2) + " m"],
+       ["Keskmine kiirus", arv(aeg > 0 ? tee / aeg : 0, 2) + " m/s"], ["Suurim kiirus", arv(vmax, 2) + " m/s"]].forEach(function (x) {
+        var el = document.createElement("div"); el.appendChild(document.createTextNode(x[0] + ": "));
+        var b = document.createElement("b"); b.textContent = x[1]; el.appendChild(b); k.appendChild(el);
+      });
+    }
+    graafik($("gx"), d, "x", "x (m)");
+    graafik($("gy"), d, "y", "y (m)");
+    graafik($("gv"), d.filter(function (r) { return r.v !== null; }), "v", "kiirus v (m/s)");
+    if (TEL) analyys();
+    joonista();
+  }
+
+  function loeArv(id) { var x = parseFloat(String($(id).value).replace(",", ".")); return x > 0 ? x : null; }
+  function teekond(d, a, b) { var t = 0; for (var i = a + 1; i <= b; i++) t += Math.hypot(d[i].x - d[i - 1].x, d[i].y - d[i - 1].y); return t; }
+  function analyys() {
+    var d = andmed(), A = { read: [], vordlus: [] };
+    var pikkus = parseFloat(String($("pikkus").value).replace(",", "."));
+    var kaadreid = S.kaadrid ? S.salvFps : (vid.duration ? fps() : null);
+    var s1 = loeArv("anS1"), s2 = loeArv("anS2");
+    var aeg = d.length > 1 ? d[d.length - 1].t - d[0].t : null, tee = d.length > 1 ? teekond(d, 0, d.length - 1) : null;
+    var kesk = aeg > 0 ? tee / aeg : null, vmax = null, tmax = null;
+    d.forEach(function (r) { if (r.v !== null && (vmax === null || r.v > vmax)) { vmax = r.v; tmax = r.t - d[0].t; } });
+    function pane(id, x, k) { $(id).textContent = x === null || !(x > 0) ? "–" : arv(x, k); }
+    pane("anPikkus", S.mPx && pikkus > 0 ? pikkus : null, 2); pane("anFps", kaadreid, 1); pane("anAeg", aeg, 2); pane("anKesk", kesk, 2); pane("anMax", vmax, 2);
+    A.read = [["Mõõtkava pikkus ehk rõngaste vahekaugus (m)", $("anPikkus").textContent], ["Salvestatud kaadreid sekundis", $("anFps").textContent],
+      ["Aeg videost (s)", $("anAeg").textContent], ["Aeg stopperiga, ajamõõtja 1 (s)", s1 ? arv(s1, 2) : "–"], ["Aeg stopperiga, ajamõõtja 2 (s)", s2 ? arv(s2, 2) : "–"],
+      ["Keskmine kiirus videost (m/s)", $("anKesk").textContent], ["Suurim kiirus videost (m/s)", $("anMax").textContent]];
+    if (d.length >= 3 && aeg > 0) {
+      var stopper = s1 && s2 ? (s1 + s2) / 2 : (s1 || s2);
+      if (s1 && s2) A.vordlus.push("Kahe ajamõõtja tulemused erinesid " + arv(Math.abs(s1 - s2), 2) + " s; stopperite keskmine on " + arv(stopper, 2) + " s.");
+      if (stopper) {
+        var vahe = stopper - aeg;
+        A.vordlus.push("Stopperi aeg on videost loetud ajast " + arv(Math.abs(vahe), 2) + " s " + (vahe >= 0 ? "pikem" : "lühem") + " (" + arv(Math.abs(vahe) / aeg * 100, 0) + " % video ajast).");
+        if (S.mPx && pikkus > 0) A.vordlus.push("Kiirus stopperi järgi (mõõtkava pikkus jagatud stopperi ajaga) on " + arv(pikkus / stopper, 2) + " m/s, videost " + arv(kesk, 2) + " m/s.");
+      } else A.vordlus.push("Stopperiga võrdlemiseks kirjuta tabelisse vähemalt üks stopperi aeg.");
+      if (kaadreid > 0) A.vordlus.push("Videost loetud aja täpsus on üks kaader ehk " + arv(1 / kaadreid, 3) + " s.");
+      if (vmax !== null) A.vordlus.push("Suurim kiirus " + arv(vmax, 2) + " m/s oli " + arv(tmax, 2) + " s pärast esimest märgitud punkti.");
+      var pool = 0; while (pool < d.length - 2 && d[pool + 1].t - d[0].t <= aeg / 2) pool++;
+      if (pool > 0 && pool < d.length - 1) {
+        var v1 = teekond(d, 0, pool) / (d[pool].t - d[0].t), v2 = teekond(d, pool, d.length - 1) / (d[d.length - 1].t - d[pool].t);
+        A.vordlus.push("Lennu esimeses pooles oli keskmine kiirus " + arv(v1, 2) + " m/s ja teises pooles " + arv(v2, 2) + " m/s.");
+      }
+    }
+    var ul = $("anVordlus"); ul.innerHTML = "";
+    (A.vordlus.length ? A.vordlus : ["Võrdlus ilmub siia, kui videos on märgitud vähemalt kolm asukohta."]).forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+    return A;
+  }
+  function kokkuvote() {
+    var A = analyys(), r = ["DROONILENNU ANALÜÜS", ""];
+    A.read.forEach(function (x) { r.push(x[0] + ": " + x[1]); });
+    if (A.vordlus.length) { r.push("", "Võrdlus"); A.vordlus.forEach(function (t) { r.push("- " + t); }); }
+    r.push("", "Järeldused");
+    [["anJ1", "1. Kumb ajamõõtmine – stopper või video – on täpsem ja miks?"], ["anJ2", "2. Kui palju erinesid kahe ajamõõtja tulemused ja mis seda põhjustas?"],
+     ["anJ3", "3. Mida näitab kiiruse graafik lennu kohta: kus droon kiirendas, kus lendas ühtlasemalt ja kus aeglustas?"]].forEach(function (k) {
+      r.push(k[1], $(k[0]).value.trim() || "(vastamata)", "");
+    });
+    if ($("tekst").value) r.push("Mõõtmiste tabel", $("tekst").value);
+    return r.join("\n");
+  }
+  if (TEL) {
+    ["anS1", "anS2"].forEach(function (id) { $(id).addEventListener("input", analyys); });
+    $("pikkus").addEventListener("input", analyys);
+    $("anKopeeri").addEventListener("click", function () {
+      var t = kokkuvote(), n = this, tehtud = function () { n.textContent = "Kopeeritud"; setTimeout(function () { n.textContent = "Kopeeri kokkuvõte"; }, 1500); };
+      var varu = function () { var a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); tehtud(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(tehtud, varu); else varu();
+    });
+    if (navigator.share) {
+      $("anJaga").style.display = "";
+      $("anJaga").addEventListener("click", function () { navigator.share({ title: "Droonilennu analüüs", text: kokkuvote() }).catch(function () {}); });
+    }
+  }
+
+  function graafik(c, d, v, nimi) {
+    var g = c.getContext("2d"), W = c.width, H = c.height, L = 86, R = 20, T = 48, B = 74;
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = "#0B1057"; g.font = "600 30px system-ui,sans-serif"; g.textAlign = "left";
+    g.fillText(nimi + " ajast", L, 30);
+    if (d.length < 2) { g.fillStyle = "#454B7A"; g.font = "24px system-ui,sans-serif"; g.fillText("Graafik ilmub, kui on vähemalt kaks punkti.", L, H / 2); return; }
+    var t0 = 0, t1 = Math.max.apply(null, d.map(function (r) { return r.t; }));
+    var ys = d.map(function (r) { return r[v]; }), y0 = Math.min(0, Math.min.apply(null, ys)), y1 = Math.max(0, Math.max.apply(null, ys));
+    if (y1 - y0 < 1e-9) y1 = y0 + 1;
+    function sammuke(a) { var e = Math.pow(10, Math.floor(Math.log10(a))), m = a / e; return (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * e; }
+    var st = sammuke((t1 - t0) / 5), sy = sammuke((y1 - y0) / 5);
+    t1 = Math.ceil(t1 / st) * st; y0 = Math.floor(y0 / sy) * sy; y1 = Math.ceil(y1 / sy) * sy;
+    function X(t) { return L + (t - t0) / (t1 - t0) * (W - L - R); }
+    function Y(y) { return H - B - (y - y0) / (y1 - y0) * (H - T - B); }
+    g.strokeStyle = "#E3EBF5"; g.lineWidth = 1; g.fillStyle = "#454B7A"; g.font = "24px system-ui,sans-serif";
+    for (var a = t0; a <= t1 + 1e-9; a += st) { g.beginPath(); g.moveTo(X(a), T); g.lineTo(X(a), H - B); g.stroke(); g.textAlign = "center"; g.fillText(arv(a, st < 1 ? 1 : 0), X(a), H - B + 30); }
+    for (var b = y0; b <= y1 + 1e-9; b += sy) { g.beginPath(); g.moveTo(L, Y(b)); g.lineTo(W - R, Y(b)); g.stroke(); g.textAlign = "right"; g.fillText(arv(b, sy < 1 ? (sy < 0.1 ? 2 : 1) : 0), L - 10, Y(b) + 8); }
+    g.strokeStyle = "#0B1057"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(L, T); g.lineTo(L, H - B); g.lineTo(W - R, H - B); g.stroke();
+    g.textAlign = "center"; g.fillText("aeg t (s)", L + (W - L - R) / 2, H - 10);
+    g.strokeStyle = "#4A55C9"; g.lineWidth = 2.5; g.beginPath();
+    d.forEach(function (r, i) { if (i) g.lineTo(X(r.t), Y(r[v])); else g.moveTo(X(r.t), Y(r[v])); });
+    g.stroke(); g.fillStyle = "#2765E0";
+    d.forEach(function (r) { g.beginPath(); g.arc(X(r.t), Y(r[v]), 4, 0, 7); g.fill(); });
+  }
+
+  $("eemaldaViimane").addEventListener("click", function () {
+    var p = S.punktid.pop(); if (p) mine(p.k); arvuta();
+  });
+  $("tyhjenda").addEventListener("click", function () { S.punktid = []; arvuta(); });
+  $("kopeeri").addEventListener("click", function () {
+    var t = $("tekst");
+    t.focus(); t.select();
+    var tehtud = function () { $("kopeeri").textContent = "Kopeeritud"; setTimeout(function () { $("kopeeri").textContent = "Kopeeri tabel"; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(tehtud, function () { document.execCommand("copy"); tehtud(); });
+    else { document.execCommand("copy"); tehtud(); }
+  });
+  if (TEL && navigator.share) {
+    $("jaga").style.display = "";
+    $("jaga").addEventListener("click", function () {
+      var t = $("tekst").value;
+      if (!t) { juhis("Tabel on veel tühi: märgi enne vähemalt üks asukoht."); return; }
+      navigator.share({ title: "Videoanalüüsi tabel", text: t }).catch(function () {});
+    });
+  }
+  $("samm").addEventListener("change", function () { if (S.reziim === "margi") seaReziim("margi"); });
+  arvuta();
+})();
+</script>
+</body>
+</html>
